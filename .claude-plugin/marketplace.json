@@ -1,8 +1,7 @@
 {
   "name": "imzala-musavir",
   "owner": {
-    "name": "imzala.net",
-    "url": "https://musavir.imzala.net"
+    "name": "imzala.net"
   },
   "description": "SMMM, YMM ve muhasebe büroları için imzala.net Mali Müşavir & Vergi eklentisi.",
   "plugins": [

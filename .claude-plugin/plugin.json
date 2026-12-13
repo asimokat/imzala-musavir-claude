@@ -1,14 +1,11 @@
 {
   "name": "imzala-musavir",
   "displayName": "imzala: Mali Müşavir & Vergi",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "GÜNLÜK GÜNCELLENİR, HEP TAZE. SMMM, YMM ve muhasebe büroları için 18.437 GİB özelgesi, Danıştay vergi içtihadı, vergi mevzuatı, fiş/fatura okuma kontrolü, 191-391 KDV ve 120-320 cari mutabakat, mizan finansal anomali tespiti ve nakit akışı aracı. Araç kaynağı getirir; değerlendirme meslek mensubunundur. Muhasebe programının yerine geçmez.",
   "author": {
-    "name": "imzala.net",
-    "url": "https://musavir.imzala.net"
+    "name": "imzala.net"
   },
-  "homepage": "https://musavir.imzala.net/mali-musavir",
-  "repository": "https://github.com/asimokat/imzala-musavir-claude",
   "license": "MIT",
   "keywords": [
     "mali müşavir",
@@ -37,9 +34,5 @@
     "accounting",
     "tax"
   ],
-  "icon": "./assets/musavir-icon-512.png",
-  "documentationUrl": "https://musavir.imzala.net/yapay-zeka",
-  "supportUrl": "https://imzala.net/yardim",
-  "privacyPolicyUrl": "https://imzala.net/api-gizlilik",
-  "termsOfServiceUrl": "https://imzala.net/api-kosullar"
+  "icon": "./assets/musavir-icon-512.png"
 }
