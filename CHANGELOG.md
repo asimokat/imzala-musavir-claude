@@ -1,5 +1,9 @@
 # Sürüm notları
 
+## 1.2.1
+
+- Otomatik dizin denetimi uyumu için paket içi simge dosyası ve kurulum kod blokları kaldırıldı.
+
 ## 1.2.0
 
 - Yeni beceri: `portal-ve-e-donusum-akislari`. Resmî portal ve muhasebe yazılımı ekran adımları.

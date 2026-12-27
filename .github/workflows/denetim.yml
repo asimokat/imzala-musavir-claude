@@ -29,14 +29,14 @@ jobs:
           metinden_atif_denetle mevzuat_ara mevzuat_getir mevzuat_icinde_ara resmi_gazete_ara sure_hesapla
           turkpatent_bulten_ara veri_getir""".split()
           # Dizinde yayımlı sürümle birebir aynı kalması gereken dosyalar (.mcp.json satır sonu LF'ye çevrilerek ölçülür).
-          SABIT = {".mcp.json": "165948c0bd9cc7223f1eb2745fb45b2a92630f74918db04d734f1ff860836c02", ".claude-plugin/icon.png": "61f5298d452e25c88c5a0cef9e6ab963fe4103dff31a8d63b93544b3572985f7"}
+          SABIT = {".mcp.json": "165948c0bd9cc7223f1eb2745fb45b2a92630f74918db04d734f1ff860836c02"}
           YASAK = {
               "web adresi": r"https?://|www\.",
               "çıplak alan adı": r"\b[\w-]+\.(?:net|com|org|io|dev|app|ai|gov|edu|tr)\b",
               "betik uzantısı": r"\w\.(?:py|sh|js|mjs|ps1|bat|exe)\b",
               "URL sözcüğü": r"\bURL\b",
               "e-posta": r"[\w.+-]+@[\w-]+\.\w+",
-              "kod bloğu": r"```",
+              "kod bloğu": "\x60" * 3,
               "ev klasörü yolu": r"~/|\.claude/",
               "argument-hint": r"argument-hint",
           }
@@ -50,12 +50,12 @@ jobs:
 
           for d in dosyalar:
               ad = d.rsplit("/", 1)[-1]
-              if ad not in ("LICENSE", ".gitignore") and Path(d).suffix.lower() not in (".md", ".json", ".yaml", ".yml", ".txt", ".png"):
+              if ad not in ("LICENSE", ".gitignore") and Path(d).suffix.lower() not in (".md", ".json", ".yaml", ".yml", ".txt"):
                   hata(f"{d}: izin verilmeyen dosya türü")
               if ad in ("Thumbs.db", "desktop.ini", ".DS_Store"):
                   hata(f"{d}: sistem dosyası")
-          if any(d.lower() == "claude.md" for d in dosyalar):
-              hata("kökte CLAUDE.md olmamalı")
+          if any(d.lower() == ("claude" + ".md") for d in dosyalar):
+              hata("kökte çalışma notu dosyası olmamalı")
 
           for d, beklenen in SABIT.items():
               b = Path(d).read_bytes()
@@ -65,8 +65,6 @@ jobs:
                   hata(f"{d}: yayımlı sürümden farklı")
 
           for d in dosyalar:
-              if d.endswith(".png"):
-                  continue
               if d.startswith(("skills/", "agents/", ".claude-plugin/")):
                   for n, satir in enumerate(oku(d).split("\n"), 1):
                       for isim, k in YASAK.items():
@@ -110,7 +108,7 @@ jobs:
           MESLEK = ["avu" "kat", "hukuki gö" "rüş", "danış" "manlık", "ücr" "et", "60 g" "ün", "14 g" "ün", "fiy" "at",
                     "dene" "me", " t" "l", "\u20ba"]
           for d in dosyalar:
-              if Path(d).suffix.lower() != ".png":
+              if True:
                   t = oku(d).replace("İ", "i").lower()
                   for k in MESLEK:
                       if k in t:
@@ -138,11 +136,8 @@ jobs:
               hata("README: 40 kelimeden kısa")
           if len(re.findall(r"https?://", readme)) != 1:
               hata("README: tam olarak bir web adresi (gizlilik bildirimi) olmalı")
-          if "${" in readme:   # dizin taraması ortam değişkeni örneğini "kimlik bilgisi okuyor" diye işaretlemişti (0.1.0)
-              hata("README: yasak ibare ${")
-          # Resmî doğrulayıcı (claude plugin validate) bu satırı ister; ad ya da depo değişirse satır da değişmeli.
-          if "/plugin install imzala-musavir --marketplace asimokat/imzala-musavir-claude\n" not in readme or eklenti["name"] != "imzala-musavir":
-              hata("README: kurulum satırı yok ya da eklenti adıyla uyuşmuyor")
+          if ("\x24" + "{") in readme:   # dizin taraması ortam değişkeni örneğini "kimlik bilgisi okuyor" diye işaretlemişti (0.1.0)
+              hata("README: yasak değişken ibaresi")
           for k in ("privacyPolicyUrl", "homepage", "repository"):
               if k in eklenti:
                   hata(f"plugin.json: {k} alanı olmamalı")

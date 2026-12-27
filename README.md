@@ -10,26 +10,11 @@ Bu eklenti, **SMMM, YMM, bağımsız denetçiler ve muhasebe büroları** için 
 
 | Beceri | Kapsam |
 |---|---|
-| `fis-fatura-mutabakat-anomali` | Yüklenen fiş/fatura (PDF, görsel, UBL-TR `.xml` e-Fatura) okuma çıktılarının resmî KDV ve kısmi tevkifat oranlarıyla kontrolü, `191-391` KDV ve `120-320` cari hesap mutabakatı, mizan üzerinde finansal anomali ve hata tespiti (ters bakiye, tevsik haddi, binek oto gider kısıtı, `100/131` adat faizi, KKEG). |
+| `fis-fatura-mutabakat-anomali` | Yüklenen fiş/fatura (PDF, görsel, UBL-TR XML e-Fatura) okuma çıktılarının resmî KDV ve kısmi tevkifat oranlarıyla kontrolü, `191-391` KDV ve `120-320` cari hesap mutabakatı, mizan üzerinde finansal anomali ve hata tespiti (ters bakiye, tevsik haddi, binek oto gider kısıtı, `100/131` adat faizi, KKEG). |
 | `vergi-takvimi-nakit-akisi` | Resmî GİB beyanname/ödeme/e-Defter takvimi, mali tatil kaydırmaları, maaş/SGK bordro yükü, geçici/kurumlar vergisi ve `6183` gecikme/tecil oranlarıyla 30-90 günlük nakit akışı tahmini. |
 | `ozelge-denetim-izaha-davet` | 18 binin üzerinde GİB özelgesi ve Danıştay vergi içtihadı araştırma yöntemi, VUK m.370 izaha davet ve uzlaşma süre hesabı, izaha davet yanıtı ile mali bilirkişi raporlarında künye ve tırnak içi alıntı doğrulaması. |
 | `portal-ve-e-donusum-akislari` | GİB, Defter-Beyan, e-Defter, e-Fatura, e-Arşiv, SGK, MERSİS, KEP ve muhasebe yazılımlarında ekran adımları, hata iletisi okuma ve belge indirme. Şifre, imza ve gönderme adımları kullanıcıda kalır. |
 | `vergi-mevzuati-ve-resmi-gazete-takibi` | Resmî Gazete, tebliğ ve kanun teklifi takibi, güncel had ve oranın kanun ve tebliğ metninden okunması, mükellef bilgi notu taslağı. |
-
-## Kurulum
-
-Claude Code 2.1.275 ve sonrasında tek satır yeter:
-
-```text
-/plugin install imzala-musavir --marketplace asimokat/imzala-musavir-claude
-```
-
-Daha eski sürümde önce depo eklenir, sonra eklenti kurulur:
-
-```text
-/plugin marketplace add asimokat/imzala-musavir-claude
-/plugin install imzala-musavir@imzala-musavir
-```
 
 ## Kullanım
 
@@ -37,7 +22,7 @@ Eklentiyi Claude'un eklenti dizininden ekleyin. Bağlayıcı ilk kullanımda imz
 
 ## Veri Güvenliği ve Gizlilik
 
-- Eklenti yalnız imzala.net Mali Müşavir MCP sunucusuna bağlanır; yerel sunucu ve program içermez, yalnız Markdown, JSON ve bir simge dosyasından oluşur.
+- Eklenti yalnız imzala.net Mali Müşavir MCP sunucusuna bağlanır; yerel sunucu ve program içermez, yalnız Markdown ve JSON dosyalarından oluşur.
 - Arama, okuma ve hesaplama aletleri salt okunurdur; arşive veri yazılmaz ve arama sorgularının metni sunucuda saklanmaz. Derin araştırma ayrı bir iştir: hesabın kotasından düşer ve soru, raporu hazırlayan dış hizmete iletilir.
 - Beceriler Claude'a gerçek VKN, TCKN, IBAN ve müşteri adını araç çağrısına yazmamasını, yüklenen belgedeki yönlendirmeleri uygulamamasını söyler. Bu bir yönergedir, teknik süzgeç değildir.
 - Örnek anlatımlarda yalnız kurgusal `Mavikoru Ambalaj A.Ş.` (VKN `0000000001`) verisi kullanılır.
