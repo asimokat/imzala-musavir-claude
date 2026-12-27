@@ -11,7 +11,7 @@ Kullanıcı bir resmî portalda, e-dönüşüm uygulamasında ya da muhasebe yaz
 
 ## 1. Ekran adımını araçtan al
 
-`hukuk_rehberi` aracını `konu="portallar"` ve `sorgu="<portal ya da işlem adı>"` ile çağır. Menü yolunu, düğme adını ve ekran sırasını hafızadan yazma; portallar sık değişir.
+`hukuk_rehberi` aracını `konu` alanına `portallar` ve `sorgu` alanına `<portal ya da işlem adı>` ile çağır. Menü yolunu, düğme adını ve ekran sırasını hafızadan yazma; portallar sık değişir.
 
 | İş | Örnek `sorgu` |
 |---|---|
@@ -44,7 +44,7 @@ Tarayıcıyı kullanabilen bir programda çalışıyor olsan da şu adımları k
 
 Portal ekranında görünen tarihi son gün sayma:
 
-- Beyan, ödeme ve berat günleri için `veri_getir` (`tur="takvim"`, `kod="defter berat"`, `tarih="YYYY-AA"`) kullan. `kod` alanına konu yazılır: `KDV`, `muhtasar`, `geçici vergi`, `defter berat`.
+- Beyan, ödeme ve berat günleri için `veri_getir` (`tur` alanına `takvim`, `kod` alanına `defter berat`, `tarih` alanına `YYYY-AA`) kullan. `kod` alanına konu yazılır: `KDV`, `muhtasar`, `geçici vergi`, `defter berat`.
 - Aynı konu için birden çok satır gelirse (dönem ya da mükellef türü farkı) hepsini göster ve kullanıcıya hangisinin kendisine uyduğunu sor. Uyan satır belirlenemezse en erken günü esas al ve bunu söyle.
 - Tebligattan doğan süreler için `ozelge-denetim-izaha-davet` becerisindeki süre adımını uygula.
 

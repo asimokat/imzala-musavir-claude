@@ -1,5 +1,9 @@
 # Sürüm notları
 
+## 1.2.2
+
+- Değerlendirme ve iş akışı dosyaları çalışma deposuna ayrılarak eklenti paketi sadeleştirildi.
+
 ## 1.2.1
 
 - Otomatik dizin denetimi uyumu için paket içi simge dosyası ve kurulum kod blokları kaldırıldı.
