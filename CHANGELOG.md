@@ -1,5 +1,9 @@
 # Sürüm notları
 
+## 1.2.3
+
+- Sunucu araç sayısı 28 olarak eşitlendi.
+
 ## 1.2.2
 
 - Değerlendirme ve iş akışı dosyaları çalışma deposuna ayrılarak eklenti paketi sadeleştirildi.

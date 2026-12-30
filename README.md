@@ -30,7 +30,7 @@ Eklentiyi Claude'un eklenti dizininden ekleyin. Bağlayıcı ilk kullanımda imz
 
 ## English Summary
 
-`imzala: Mali Müşavir & Vergi` connects Claude to the imzala.net Turkish CPA, tax, accounting, reconciliation, and audit engine through its dedicated CPA MCP server (27 MCP tools in CPA mode, prioritizing more than 18,000 Turkish Revenue Administration `GİB` tax rulings and Council of State tax chambers). Includes five dedicated CPA skills: receipt/e-Invoice & VAT/ledger reconciliation with trial-balance financial-anomaly detection, official GİB tax-calendar 30-90 day cash-flow projection, VUK Art. 370 invitation-to-explain research & citation verification, step-by-step guidance for tax, social security, and accounting portals, and tracking of tax legislation and the Official Gazette.
+`imzala: Mali Müşavir & Vergi` connects Claude to the imzala.net Turkish CPA, tax, accounting, reconciliation, and audit engine through its dedicated CPA MCP server (28 MCP tools in CPA mode, prioritizing more than 18,000 Turkish Revenue Administration `GİB` tax rulings and Council of State tax chambers). Includes five dedicated CPA skills: receipt/e-Invoice & VAT/ledger reconciliation with trial-balance financial-anomaly detection, official GİB tax-calendar 30-90 day cash-flow projection, VUK Art. 370 invitation-to-explain research & citation verification, step-by-step guidance for tax, social security, and accounting portals, and tracking of tax legislation and the Official Gazette.
 
 ## Lisans
 
